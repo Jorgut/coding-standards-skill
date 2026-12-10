@@ -1,0 +1,14 @@
+[
+  {
+    "source_sha": "2a6ff925efae9ffc5dd53e23a71c06572a96a986",
+    "status": "verified-property",
+    "defect_id": "CS-001",
+    "contract": "Sorting market records must not mutate shared input.",
+    "test_id": "tests/immutability.test.mjs",
+    "property": "Preserve input order and values, independent output array, ID permutation, descending order and idempotence for finite integer volumes.",
+    "replay_command": "node --test tests/immutability.test.mjs",
+    "evidence": "docs/alpha3-history.md",
+    "negative_control": "Exact baseline snippet from c1eb4ab: exit 1, two property tests fail.",
+    "positive_control": "Exact corrected snippet: exit 0, 3 tests pass, 121 exhaustive finite arrays and 1024 seeded arrays."
+  }
+]
