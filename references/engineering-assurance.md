@@ -11,6 +11,8 @@ Record workload, input size/distribution, versions, hardware, environment, warmu
 ## M02 Codebase simplification
 Establish tracked production source LOC, file count and dependency baseline; report tests, generated files and vendored assets separately. Inventory exports, public APIs, runtime entry points, reflection, config, migrations, dynamic imports, platform adapters and external consumers. Static findings are candidates only. Remove one bounded set at a time after proving reachability assumptions and checking contract/behavior tests, build and relevant integration paths. Do not replace readable code with compressed syntax or remove safeguards to improve metrics. Stop when marginal benefit or evidence is insufficient.
 
+Use the optional [measurement helper](../docs/alpha2-measurement.md) for explicit process benchmarks and scoped commit LOC counts. It is not a correctness oracle or an automatic deletion tool; execute only trusted commands in authorized isolated environments.
+
 ## M03 Historical bug mining
 Inspect available commits, PRs, issues, failing tests and release notes, with explicit time/ref/access boundaries. Deduplicate by root cause. For each defect record source, affected version, trigger, expected behavior, reproducibility and disposition. Replay on a safe pre-fix snapshot when feasible; never revert production or expose private logs. Add a targeted regression for every reproducible in-scope defect not covered. For each defect choose a general property if supported, otherwise retain an example/contract test and explain why. Report inaccessible, ambiguous and unreproducible cases in the denominator; no universal coverage claim.
 
