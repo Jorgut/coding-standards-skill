@@ -1,11 +1,11 @@
 ---
 name: coding-standards
-description: Universal coding standards, best practices, and patterns for TypeScript, JavaScript, React, and Node.js development.
+description: Coding standards for TypeScript, JavaScript, React, and Node.js; use evidence-driven workflows for performance, safe simplification, historical regressions, property testing, and invariant verification.
 ---
 
 # Coding Standards & Best Practices
 
-Universal coding standards applicable across all projects.
+Universal coding principles with TypeScript/JavaScript/React/Node.js examples. Follow the project's own contracts and approved scope first. Ordinary implementation uses the baseline below; for substantial optimization or verification, load only the relevant section of [engineering assurance](references/engineering-assurance.md).
 
 ## Code Quality Principles
 
@@ -66,7 +66,7 @@ function email(e) { }
 ### Immutability Pattern (CRITICAL)
 
 ```typescript
-// ✅ ALWAYS use spread operator
+// ✅ Prefer immutable updates for shared or observable state
 const updatedUser = {
   ...user,
   name: 'New Name'
@@ -74,7 +74,7 @@ const updatedUser = {
 
 const updatedArray = [...items, newItem]
 
-// ❌ NEVER mutate directly
+// ❌ Do not mutate shared or observable state directly
 user.name = 'New Name'  // BAD
 items.push(newItem)     // BAD
 ```
@@ -94,7 +94,7 @@ async function fetchData(url: string) {
     return await response.json()
   } catch (error) {
     console.error('Fetch failed:', error)
-    throw new Error('Failed to fetch data')
+    throw new Error('Failed to fetch data', { cause: error })
   }
 }
 
@@ -108,7 +108,7 @@ async function fetchData(url) {
 ### Async/Await Best Practices
 
 ```typescript
-// ✅ GOOD: Parallel execution when possible
+// ✅ GOOD: Parallelize independent operations within resource and ordering limits
 const [users, markets, stats] = await Promise.all([
   fetchUsers(),
   fetchMarkets(),
@@ -385,12 +385,12 @@ export async function searchMarkets(
 ```typescript
 import { useMemo, useCallback } from 'react'
 
-// ✅ GOOD: Memoize expensive computations
+// ✅ GOOD: Memoize measured expensive pure computations
 const sortedMarkets = useMemo(() => {
-  return markets.sort((a, b) => b.volume - a.volume)
+  return [...markets].sort((a, b) => b.volume - a.volume)
 }, [markets])
 
-// ✅ GOOD: Memoize callbacks
+// ✅ GOOD: Memoize callbacks when referential stability has a measured benefit
 const handleSearch = useCallback((query: string) => {
   setSearchQuery(query)
 }, [])
@@ -465,7 +465,7 @@ Watch for these anti-patterns:
 
 ### 1. Long Functions
 ```typescript
-// ❌ BAD: Function > 50 lines
+// Review long functions for cohesion; line count alone is not a defect.
 function processMarketData() {
   // 100 lines of code
 }
@@ -480,7 +480,7 @@ function processMarketData() {
 
 ### 2. Deep Nesting
 ```typescript
-// ❌ BAD: 5+ levels of nesting
+// Review deep nesting where it obscures behavior.
 if (user) {
   if (user.isAdmin) {
     if (market) {
@@ -517,4 +517,8 @@ if (retryCount > MAX_RETRIES) { }
 setTimeout(callback, DEBOUNCE_DELAY_MS)
 ```
 
-**Remember**: Code quality is not negotiable. Clear, maintainable code enables rapid development and confident refactoring.
+## Engineering assurance (opt-in deep workflow)
+
+Use [engineering assurance](references/engineering-assurance.md) for measurable speedups, behavior-preserving reduction, historical defect coverage, property-based or differential tests, and invariant analysis. Use [evidence records](references/evidence-records.md) for acceptance. Never optimize toward an arbitrary number at the expense of correctness. No claims of executed tests, complete defect history, or proof without corresponding artifacts. Review-only requests remain read-only; respect authorization and stop at irreversible changes outside scope.
+
+**Remember**: Clear, maintainable code enables confident refactoring.
