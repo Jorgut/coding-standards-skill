@@ -1,6 +1,6 @@
 # Engineering assurance
 
-Status: V2.0-alpha.1 protocol; not an automated proof engine.
+Status: V2.0-alpha.3 development protocol; not an automated proof engine.
 
 ## Entry and scope
 Activate for explicit performance, safe reduction, regression hardening or invariant tasks. Read project instructions, record the base SHA, allowed change scope, workloads, public interfaces and required behavior. For review-only work, report findings without edits. Never modify unrelated repositories, delete user data, deploy, or add dependencies beyond authorization. Use isolated branches and reversible batches. 100x speed and 50% reduction are aspirations, not acceptance gates.
@@ -15,6 +15,8 @@ Use the optional [measurement helper](../docs/alpha2-measurement.md) for explici
 
 ## M03 Historical bug mining
 Inspect available commits, PRs, issues, failing tests and release notes, with explicit time/ref/access boundaries. Deduplicate by root cause. For each defect record source, affected version, trigger, expected behavior, reproducibility and disposition. Replay on a safe pre-fix snapshot when feasible; never revert production or expose private logs. Add a targeted regression for every reproducible in-scope defect not covered. For each defect choose a general property if supported, otherwise retain an example/contract test and explain why. Report inaccessible, ambiguous and unreproducible cases in the denominator; no universal coverage claim.
+
+Use the optional [historical defect scanner and ledger](../docs/alpha3-history.md) for candidate discovery and evidence mapping. Keyword matches are hypotheses, not defects; ledger validation is not test execution.
 
 ## M04 Property-based testing
 Choose properties from contracts independently of implementation: round trips, idempotence, monotonicity, conservation, ordering, isolation, state transitions, or equivalence with a trusted reference. Generate representative inputs including boundaries, invalid values and sequences; avoid discarding most generated cases. Check non-vacuity with a known bad implementation. Record tool/version, generator, runs, seed, minimized counterexample and replay command. Keep deterministic regression examples for discovered failures. Finite samples are not proof. Prefer existing tools; new dependencies require project authorization.
