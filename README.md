@@ -72,6 +72,16 @@ This skill is intentionally broad. It is best used as a baseline alongside frame
 
 It does not replace framework-specific guidance for Django, Spring Boot, SwiftUI, database design, security review, or accessibility audits. Pair it with those skills when the project needs them.
 
+## Development: V2.0-alpha.1
+
+The development branch adds opt-in [engineering assurance](references/engineering-assurance.md), [evidence records](references/evidence-records.md), and a [roadmap](docs/v2-roadmap.md). The regular coding workflow remains lightweight. This alpha is a workflow specification, not a verified automated optimization or proof engine.
+
+Run the example regression fixture with Node.js (18+):
+
+```bash
+node --test tests/immutability.test.mjs
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
