@@ -38,3 +38,25 @@ test('documented fix satisfies properties across 121 finite input arrays', () =>
   }
   assert.equal(cases, 121)
 })
+
+// Deterministic sampling; failures report the exact input for replay.
+test('seeded sorting properties across 1024 generated arrays', () => {
+  let state = 624
+  function next() {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0
+    return state
+  }
+  const edges = [-Number.MAX_SAFE_INTEGER, -1, 0, 1, Number.MAX_SAFE_INTEGER]
+  for (let i = 0; i < 1024; i++) {
+    const n = (next() >>> 16) % 129
+    const values = Array.from({ length: n }, () => {
+      const x = next() >>> 8
+      return x % 3 === 0 ? edges[x % edges.length] : (x % 200001) - 100000
+    })
+    try {
+      assertProperties(sort, values)
+    } catch (error) {
+      throw new Error(`seed=624 case=${i} input=${JSON.stringify(values)}`, { cause: error })
+    }
+  }
+})
