@@ -72,6 +72,18 @@ This skill is intentionally broad. It is best used as a baseline alongside frame
 
 It does not replace framework-specific guidance for Django, Spring Boot, SwiftUI, database design, security review, or accessibility audits. Pair it with those skills when the project needs them.
 
+## Development: V2.0-beta candidate
+
+The development branch adds opt-in [engineering assurance](references/engineering-assurance.md), [evidence records](references/evidence-records.md), and a [roadmap](docs/v2-roadmap.md). The regular coding workflow remains lightweight. This beta candidate includes tested helper tools, but is not a general automated optimization or proof engine. See [beta acceptance and remaining gates](docs/beta-acceptance.md).
+
+The opt-in [measurement](docs/alpha2-measurement.md), [history](docs/alpha3-history.md), [finite model](docs/alpha4-invariants.md) and [handoff](docs/alpha5-handoff.md) tools use Python 3.10+ and Git as needed. They do not automatically dispatch other agents. Run the Python suite with `python3 -m unittest discover -s scripts -v`.
+
+Run the example regression fixture with Node.js (18+):
+
+```bash
+node --test tests/immutability.test.mjs
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

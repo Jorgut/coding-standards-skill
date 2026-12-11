@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "task": "CS-001",
+  "project": "coding-standards",
+  "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "artifacts": {
+    "baseline": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "candidate": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "limitations": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "roles": {
+    "skill-atlas": {
+      "status": "pending",
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "coding-standards": {
+      "status": "reported",
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "code-oracle": {
+      "status": "pending",
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "evolith": {
+      "status": "blocked",
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "closeout": {
+      "status": "pending",
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  }
+}
