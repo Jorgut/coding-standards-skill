@@ -1,0 +1,39 @@
+[
+  {
+    "id": "BAL-001",
+    "contract": "Synthetic no-overdraft account: balance >= 0",
+    "source": "Example specification only; not a real product",
+    "predicate": "balance >= 0",
+    "domain": "Explicit integer balances 1, 0, -1",
+    "assumptions": [
+      "Only declared transitions exist",
+      "No external effects or concurrency"
+    ],
+    "initial": "funded",
+    "model_correspondence": "Not established for any real implementation",
+    "checks": [
+      {
+        "model": "balance-safe.json",
+        "status": "finite-model-checked",
+        "exit": 0
+      },
+      {
+        "model": "balance-unsafe.json",
+        "status": "falsified",
+        "exit": 1,
+        "counterexample": [
+          "funded",
+          "empty",
+          "overdrawn"
+        ]
+      },
+      {
+        "model": "balance-unsafe.json",
+        "max_states": 1,
+        "status": "unknown",
+        "exit": 2
+      }
+    ],
+    "evidence": "../docs/alpha4-invariants.md"
+  }
+]
