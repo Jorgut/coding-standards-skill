@@ -1,6 +1,6 @@
 # Engineering assurance
 
-Status: V2.0-alpha.4 development protocol; includes finite graph checking, not a general proof engine.
+Status: V2.0-alpha.5 development protocol; includes finite graph checking and optional handoff metadata validation, not a general proof engine.
 
 ## Entry and scope
 Activate for explicit performance, safe reduction, regression hardening or invariant tasks. Read project instructions, record the base SHA, allowed change scope, workloads, public interfaces and required behavior. For review-only work, report findings without edits. Never modify unrelated repositories, delete user data, deploy, or add dependencies beyond authorization. Use isolated branches and reversible batches. 100x speed and 50% reduction are aspirations, not acceptance gates.
@@ -34,6 +34,8 @@ Compare against an independently justified reference or previous compatible impl
 
 ## M08 Acceptance
 Use [evidence records](evidence-records.md). Establish baseline correctness before edits; after each isolated batch rerun relevant checks and preserve failure evidence. Verify public interfaces, security/privacy, performance and behavior within the scoped environment. Report improvement and residual risk honestly. Code Oracle may independently challenge results; Evolith may learn redacted lessons only with its privacy/scope controls; Closeout may reconcile evidence and docs; Skill Atlas may recommend/orchestrate the stack. Each integration is optional and must be verified in the host before claiming execution. No automatic merge, release, or deployment.
+
+For multi-skill tasks, follow [the optional evidence handoff contract](../docs/alpha5-handoff.md). Verify installed versions and actual recipient reports; a metadata-complete packet never establishes evidence authenticity or authorization.
 
 ## Tool references (not bundled or installed)
 - Node.js profiling: https://nodejs.org/learn/getting-started/profiling
