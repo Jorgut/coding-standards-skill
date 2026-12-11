@@ -1,0 +1,46 @@
+name: Engineering assurance regression
+on:
+  push:
+    branches: ['dev/v2.0-alpha.1-evidence-engineering']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # verified v4 ref
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Runtime and checkout evidence
+        run: |
+          git rev-parse HEAD
+          git ls-files
+          python3 --version
+          node --version
+          git --version
+      - name: Python regression suite
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s scripts -v
+      - name: Node regression suite
+        run: node --test tests/immutability.test.mjs
+      - name: Expected command outcomes
+        shell: bash
+        run: |
+          python3 scripts/invariants.py examples/balance-safe.json
+          status=0
+          python3 scripts/invariants.py examples/balance-unsafe.json || status=$?
+          test "$status" -eq 1
+          status=0
+          python3 scripts/invariants.py examples/balance-unsafe.json --max-states 1 || status=$?
+          test "$status" -eq 2
+          status=0
+          python3 scripts/handoff.py examples/handoff-pending.json || status=$?
+          test "$status" -eq 1
+      - name: Confirm tracked checkout unchanged
+        run: git diff --exit-code HEAD --
