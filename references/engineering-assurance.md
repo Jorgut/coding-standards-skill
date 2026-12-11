@@ -1,6 +1,6 @@
 # Engineering assurance
 
-Status: V2.0-alpha.3 development protocol; not an automated proof engine.
+Status: V2.0-alpha.4 development protocol; includes finite graph checking, not a general proof engine.
 
 ## Entry and scope
 Activate for explicit performance, safe reduction, regression hardening or invariant tasks. Read project instructions, record the base SHA, allowed change scope, workloads, public interfaces and required behavior. For review-only work, report findings without edits. Never modify unrelated repositories, delete user data, deploy, or add dependencies beyond authorization. Use isolated branches and reversible batches. 100x speed and 50% reduction are aspirations, not acceptance gates.
@@ -26,6 +26,8 @@ Map inputs, persistent state, transitions, permissions, lifecycle, concurrency, 
 
 ## M06 Formal verification
 Select the smallest meaningful model or function; document its abstraction and implementation correspondence. Choose exhaustive finite checking, model checking, SMT or theorem proving only when appropriate and available. Record exact model, property, assumptions, bounds, solver/version, command, outcome and counterexample trace. Distinguish sample-tested, finite-domain exhaustive, bounded-model checked, mechanically proved under stated assumptions, falsified and unknown. Timeout/unsupported/unchecked is unknown, not success. A model result does not establish implementation correctness without a refinement or correspondence argument. Replay counterexamples against real code where possible. Escalate contradictory requirements rather than weaken a property.
+
+Use the optional [finite model checker and invariant registry](../docs/alpha4-invariants.md) for explicit state graphs and simple safety predicates. Complete graph checks establish only the supplied model's reachable-state properties. Replay counterexamples against implementation; do not imply liveness, source-level proof, or completeness of the abstraction.
 
 ## M07 Mutation and differential tests
 Compare against an independently justified reference or previous compatible implementation; explicitly allow intended changes and normalize only nondeterminism justified by the contract. Mutation testing evaluates the test suite, not proof of correctness: distinguish killed, survived, equivalent, invalid and unexecuted mutants; document denominators. Do not delete difficult tests to improve metrics. Use independent review to challenge weak or self-referential oracles.
